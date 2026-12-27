@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrated Security Framework — Portfolio Blueprint</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #121a2b;
+      --surface-2: #182338;
+      --text: #e6edf7;
+      --muted: #9fb0c8;
+      --border: rgba(159, 176, 200, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #15243d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 16, 27, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06101c;
+      border-color: transparent;
+    }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section[id] { scroll-margin-top: 80px; }
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(30px, 4.5vw, 48px); line-height: 1.12; margin: 10px 0 14px; }
+    h2 { font-size: clamp(22px, 3vw, 32px); margin: 8px 0 12px; }
+    p.lead { color: var(--muted); font-size: 17px; max-width: 60ch; }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .node-list { display: grid; gap: 10px; margin-top: 12px; }
+    .node {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 14px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 8px; }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Pillars interactive */
+    .pillar-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .pillar-btn:hover, .pillar-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+    .pillar-summary { display: block; margin-top: 10px; color: var(--muted); font-size: 14px; }
+    .pillar-link { display: block; margin-top: 14px; color: var(--accent); font-size: 13px; font-weight: 600; }
+
+    /* Architecture */
+    .arch-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+    .svg-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    /* Comparison table */
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--surface-2); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .arch-layout, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav { height: auto; min-height: 64px; flex-wrap: wrap; padding: 12px 0; }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span>SecFrame</span>
+        <span class="badge mono">Static v1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#pillars">Pillars</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#comparison">Before / After</a>
+        <a href="#outcomes">Outcomes</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn btn-primary" href="authentication.html">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Integrated DevSecOps & Zero-Trust Blueprint</div>
+          <h1>One Security Lifecycle — From Commit to Continuous Audit</h1>
+          <p class="lead">
+            A unified reference architecture combining secure coding analysis, privacy-preserving data sharing,
+            passwordless authentication, endpoint policy enforcement, and automated compliance auditing.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#pillars">Inspect 5 Pillars</a>
+            <a class="btn" href="#comparison">Compare Before / After</a>
+          </div>
+        </div>
+        <div class="status-card">
+          <div class="mono" style="font-size:12px; color:var(--muted);">DEFENSE-IN-DEPTH PIPELINE</div>
+          <div class="node-list">
+            <div class="node"><span><span class="dot"></span>Secure Coding Analysis</span><span class="mono" style="color:var(--accent);">SDLC</span></div>
+            <div class="node"><span><span class="dot"></span>Privacy-Preserving Sharing</span><span class="mono" style="color:var(--accent);">DATA</span></div>
+            <div class="node"><span><span class="dot"></span>Passwordless Auth</span><span class="mono" style="color:var(--accent);">IAM</span></div>
+            <div class="node"><span><span class="dot"></span>Endpoint Management</span><span class="mono" style="color:var(--accent);">DEVICE</span></div>
+            <div class="node"><span><span class="dot"></span>Automated Auditing</span><span class="mono" style="color:var(--accent);">AUDIT</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="container">
+        <div class="eyebrow">Problem Statement</div>
+        <h2>Why Fragmented Controls Fail</h2>
+        <div class="grid-4" style="margin-top:18px;">
+          <div class="card"><h3>Code Blind Spots</h3><p>Vulnerabilities discovered late in release cycles raise remediation cost.</p></div>
+          <div class="card"><h3>Data Exposure</h3><p>Ad-hoc collaboration risks leaking raw sensitive records.</p></div>
+          <div class="card"><h3>Credential Risk</h3><p>Passwords remain prime targets for phishing and replay attacks.</p></div>
+          <div class="card"><h3>Policy Drift</h3><p>Unmanaged devices and manual audit prep create compliance gaps.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <div class="container">
+        <div class="eyebrow">Solution Approach</div>
+        <h2>Five Interconnected Pillars</h2>
+        <div class="grid-3" style="margin-top:18px;">
+          <a class="pillar-btn" href="secure-coding.html">
+            <span class="mono" style="font-size:12px; color:var(--accent);">01 / SDLC</span>
+            <span style="display:block; font-weight:700; margin-top:4px;">Secure Coding Analysis</span>
+            <span class="pillar-summary">Detect and remediate code-level vulnerabilities early in development.</span>
+            <span class="pillar-link">Open pillar page -></span>
+          </a>
+          <a class="pillar-btn" href="privacy-data-sharing.html">
+            <span class="mono" style="font-size:12px; color:var(--accent);">02 / DATA</span>
+            <span style="display:block; font-weight:700; margin-top:4px;">Privacy-Preserving Data Sharing</span>
+            <span class="pillar-summary">Protect sensitive information during cross-team and external collaboration.</span>
+            <span class="pillar-link">Open pillar page -></span>
+          </a>
+          <a class="pillar-btn" href="passwordless-authentication.html">
+            <span class="mono" style="font-size:12px; color:var(--accent);">03 / IAM</span>
+            <span style="display:block; font-weight:700; margin-top:4px;">Passwordless Authentication</span>
+            <span class="pillar-summary">Replace shared secrets with phishing-resistant identity verification.</span>
+            <span class="pillar-link">Open pillar page -></span>
+          </a>
+          <a class="pillar-btn" href="endpoint-security.html">
+            <span class="mono" style="font-size:12px; color:var(--accent);">04 / DEVICE</span>
+            <span style="display:block; font-weight:700; margin-top:4px;">Endpoint Security Management</span>
+            <span class="pillar-summary">Enforce OS hardening, telemetry, and rapid containment across devices.</span>
+            <span class="pillar-link">Open pillar page -></span>
+          </a>
+          <a class="pillar-btn" href="automated-security-auditing.html">
+            <span class="mono" style="font-size:12px; color:var(--accent);">05 / AUDIT</span>
+            <span style="display:block; font-weight:700; margin-top:4px;">Automated Security Auditing</span>
+            <span class="pillar-summary">Continuously evaluate controls and compile actionable compliance reports.</span>
+            <span class="pillar-link">Open pillar page -></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <div class="eyebrow">System Architecture</div>
+        <h2>End-to-End Data & Trust Flow</h2>
+        <div class="arch-layout" style="margin-top:18px;">
+          <div class="svg-box">
+            <svg viewBox="0 0 760 320" width="100%" role="img" aria-label="Integrated Security Framework Diagram">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+              </defs>
+              <g fill="#182338" stroke="#38bdf8" stroke-width="1.5">
+                <rect x="24" y="36" width="200" height="72" rx="10" />
+                <rect x="280" y="36" width="200" height="72" rx="10" />
+                <rect x="536" y="36" width="200" height="72" rx="10" />
+                <rect x="140" y="210" width="220" height="74" rx="10" />
+                <rect x="420" y="210" width="220" height="74" rx="10" />
+              </g>
+              <g fill="#e6edf7" font-size="13" font-family="sans-serif" text-anchor="middle">
+                <text x="124" y="66" font-weight="700">1. Secure Coding</text>
+                <text x="124" y="88" fill="#9fb0c8" font-size="11">SAST & Policy Gates</text>
+
+                <text x="380" y="66" font-weight="700">2. Privacy Sharing</text>
+                <text x="380" y="88" fill="#9fb0c8" font-size="11">Controlled Collaboration</text>
+
+                <text x="636" y="66" font-weight="700">3. Passwordless IAM</text>
+                <text x="636" y="88" fill="#9fb0c8" font-size="11">Passkeys / Attestation</text>
+
+                <text x="250" y="241" font-weight="700">4. Endpoint Security</text>
+                <text x="250" y="263" fill="#9fb0c8" font-size="11">OS Posture & Containment</text>
+
+                <text x="530" y="241" font-weight="700">5. Automated Auditing</text>
+                <text x="530" y="263" fill="#9fb0c8" font-size="11">Continuous Evidence</text>
+              </g>
+              <g stroke="#38bdf8" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+                <line x1="224" y1="72" x2="276" y2="72" />
+                <line x1="480" y1="72" x2="532" y2="72" />
+                <line x1="636" y1="108" x2="315" y2="206" />
+                <line x1="124" y1="108" x2="215" y2="206" />
+                <line x1="360" y1="247" x2="416" y2="247" />
+              </g>
+            </svg>
+          </div>
+          <div class="card">
+            <h3>Trust Boundaries & Evidence</h3>
+            <p style="margin-bottom:10px;">Each boundary emits signed checks rather than relying on periodic manual screenshots:</p>
+            <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14px;">
+              <li><strong>Code → Build:</strong> Static findings block risky merges.</li>
+              <li><strong>Access → Device:</strong> Posture signals gate session grants.</li>
+              <li><strong>Data → Audit:</strong> Lineage and policy logs feed reports.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="container">
+        <div class="eyebrow">Operational Shift</div>
+        <h2>Before vs. After</h2>
+        <div style="margin-top:18px; overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Legacy Silos (Before)</th>
+                <th>Integrated Framework (After)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>App Security</strong></td>
+                <td>Post-release pentests & backlog churn</td>
+                <td>Early static analysis & gated PR checks</td>
+              </tr>
+              <tr>
+                <td><strong>Data Sharing</strong></td>
+                <td>Raw exports & manual redaction</td>
+                <td>Privacy-preserving access & policy controls</td>
+              </tr>
+              <tr>
+                <td><strong>Authentication</strong></td>
+                <td>Passwords, resets, phishing exposure</td>
+                <td>Passwordless credentials & device trust</td>
+              </tr>
+              <tr>
+                <td><strong>Compliance</strong></td>
+                <td>Quarterly crunch & static spreadsheets</td>
+                <td>Continuous auditing & automated reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="outcomes">
+      <div class="container">
+        <div class="eyebrow">Expected Outcomes</div>
+        <h2>Portfolio & Architecture Impact</h2>
+        <div class="grid-4" style="margin-top:18px;">
+          <div class="card"><h3>Earlier Triage</h3><p>Fewer vulnerabilities reach production.</p></div>
+          <div class="card"><h3>Lower Auth Risk</h3><p>Eliminates password-reuse & phishing vectors.</p></div>
+          <div class="card"><h3>Reduced Toil</h3><p>Automates recurring evidence collection.</p></div>
+          <div class="card"><h3>Audit Readiness</h3><p>Continuous visibility across code, data, and devices.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Reference security architecture prototype — static portfolio showcase. Replace labels with your project metrics and repository link before publishing.
+    </div>
+  </footer>
+
+</body>
+</html>
