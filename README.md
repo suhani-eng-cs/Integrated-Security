@@ -14,7 +14,7 @@ SecFrame is a static, responsive security architecture showcase that presents fi
 - [Passwordless Authentication](INTEGRATE_INFORMATION_SECURITY/passwordless-authentication.html)
 - [Endpoint Security Management](INTEGRATE_INFORMATION_SECURITY/endpoint-security.html)
 - [Automated Security Auditing](INTEGRATE_INFORMATION_SECURITY/automated-security-auditing.html)
-- [Authentication Console](INTEGRATE_INFORMATION_SECURITY/authentication.html)
+- [Authentication Console](INTEGRATE_INFORMATION_SECURITY/authentication.html) - interactive success, denial, and reset states
 
 ## Security Pillars
 
@@ -61,3 +61,5 @@ INTEGRATE_INFORMATION_SECURITY/
 ## Notes
 
 This is a front-end portfolio prototype. Authentication controls, security findings, and audit evidence are illustrative and should not be treated as a production security implementation.
+
+The site also documents its assumed threat actors and prototype boundaries, provides role-based starting paths, and shows input-control-result workflows for each pillar.

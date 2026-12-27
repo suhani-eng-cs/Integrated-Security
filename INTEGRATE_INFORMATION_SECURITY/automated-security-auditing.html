@@ -6,6 +6,7 @@
   <meta name="description" content="Explore the Automated Security Auditing pillar of the SecFrame integrated security framework." />
   <title>Automated Security Auditing — SecFrame</title>
   <link rel="stylesheet" href="pillars.css" />
+  <link rel="stylesheet" href="help.css" />
 </head>
 <body>
   <header>
@@ -22,7 +23,7 @@
     </div>
   </header>
   <main class="container">
-    <a class="back-link" href="index.html#pillars">&larr; All five pillars</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#pillars">Pillars</a><span>/</span><span>Automated Auditing</span></nav>
     <p class="eyebrow">Pillar 05 / Continuous Assurance</p>
     <h1>Automated Security Auditing</h1>
     <p class="lead">Continuously evaluate security controls and compile actionable compliance evidence instead of relying on periodic manual reporting.</p>
@@ -48,7 +49,14 @@
         <p>Control-mapping summaries and exception trackers provide a practical record of assurance status and open work.</p>
       </section>
     </div>
+    <section class="workflow" aria-label="Automated auditing workflow">
+      <article class="workflow-step"><span>01 / COLLECT</span><h2>Gather evidence</h2><p>Code, identity, data, and endpoint signals become timestamped control evidence.</p></article>
+      <article class="workflow-step"><span>02 / ASSESS</span><h2>Map and classify</h2><p>Rules link evidence to a requirement and identify exceptions or missing signals.</p></article>
+      <article class="workflow-step"><span>03 / REPORT</span><h2>Assign follow-up</h2><p>Reviewers receive control status, ownership, due dates, and remediation history.</p></article>
+    </section>
+    <nav class="pillar-nav" aria-label="Pillar navigation"><a href="endpoint-security.html">&larr; Previous: Endpoint security</a><a href="index.html#pillars">View all pillars &rarr;</a></nav>
   </main>
   <footer><div class="container">SecFrame Integrated Security Framework · Static pillar page</div></footer>
+  <script src="help.js"></script>
 </body>
 </html>

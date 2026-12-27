@@ -6,6 +6,7 @@
   <meta name="description" content="Explore the Endpoint Security Management pillar of the SecFrame integrated security framework." />
   <title>Endpoint Security Management — SecFrame</title>
   <link rel="stylesheet" href="pillars.css" />
+  <link rel="stylesheet" href="help.css" />
 </head>
 <body>
   <header>
@@ -22,7 +23,7 @@
     </div>
   </header>
   <main class="container">
-    <a class="back-link" href="index.html#pillars">&larr; All five pillars</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#pillars">Pillars</a><span>/</span><span>Endpoint Security</span></nav>
     <p class="eyebrow">Pillar 04 / Device Security</p>
     <h1>Endpoint Security Management</h1>
     <p class="lead">Enforce operating system hardening, endpoint telemetry, and rapid containment across managed devices.</p>
@@ -48,7 +49,14 @@
         <p>Device compliance snapshots and drift alerts document posture over time and highlight exceptions that need follow-up.</p>
       </section>
     </div>
+    <section class="workflow" aria-label="Endpoint security workflow">
+      <article class="workflow-step"><span>01 / BASELINE</span><h2>Set the posture</h2><p>Required encryption, patch, agent, and configuration rules define healthy state.</p></article>
+      <article class="workflow-step"><span>02 / DETECT</span><h2>Observe deviations</h2><p>Telemetry identifies drift, missing updates, or signs of compromise.</p></article>
+      <article class="workflow-step"><span>03 / CONTAIN</span><h2>Limit the impact</h2><p>Policy reduces access and triggers isolation, remediation, or review.</p></article>
+    </section>
+    <nav class="pillar-nav" aria-label="Pillar navigation"><a href="passwordless-authentication.html">&larr; Previous: Passwordless IAM</a><a href="automated-security-auditing.html">Next: Automated auditing &rarr;</a></nav>
   </main>
   <footer><div class="container">SecFrame Integrated Security Framework · Static pillar page</div></footer>
+  <script src="help.js"></script>
 </body>
 </html>

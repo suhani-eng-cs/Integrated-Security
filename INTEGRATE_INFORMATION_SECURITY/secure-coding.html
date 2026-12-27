@@ -6,6 +6,7 @@
   <meta name="description" content="Explore the Secure Coding Analysis pillar of the SecFrame integrated security framework." />
   <title>Secure Coding Analysis — SecFrame</title>
   <link rel="stylesheet" href="pillars.css" />
+  <link rel="stylesheet" href="help.css" />
 </head>
 <body>
   <header>
@@ -22,7 +23,7 @@
     </div>
   </header>
   <main class="container">
-    <a class="back-link" href="index.html#pillars">&larr; All five pillars</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#pillars">Pillars</a><span>/</span><span>Secure Coding</span></nav>
     <p class="eyebrow">Pillar 01 / Secure Development Lifecycle</p>
     <h1>Secure Coding Analysis</h1>
     <p class="lead">Detect and remediate code-level vulnerabilities early, as part of the development workflow rather than after release.</p>
@@ -48,7 +49,14 @@
         <p>CI scan reports, severity gate results, and remediation pull request diffs provide reviewable evidence of the control.</p>
       </section>
     </div>
+    <section class="workflow" aria-label="Secure coding workflow">
+      <article class="workflow-step"><span>01 / INPUT</span><h2>Developer submits change</h2><p>A pull request contains source code and a traceable commit identity.</p></article>
+      <article class="workflow-step"><span>02 / CONTROL</span><h2>Analyze and classify</h2><p>CI runs SAST, policy rules, dependency checks, and severity normalization.</p></article>
+      <article class="workflow-step"><span>03 / RESULT</span><h2>Gate and verify</h2><p>The merge waits for accepted findings or creates a remediable blocked state.</p></article>
+    </section>
+    <nav class="pillar-nav" aria-label="Pillar navigation"><a href="index.html#pillars">&larr; All pillars</a><a href="privacy-data-sharing.html">Next: Privacy-preserving sharing &rarr;</a></nav>
   </main>
   <footer><div class="container">SecFrame Integrated Security Framework · Static pillar page</div></footer>
+  <script src="help.js"></script>
 </body>
 </html>

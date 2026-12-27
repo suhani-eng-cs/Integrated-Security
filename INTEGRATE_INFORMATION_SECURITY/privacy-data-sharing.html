@@ -6,6 +6,7 @@
   <meta name="description" content="Explore the Privacy-Preserving Data Sharing pillar of the SecFrame integrated security framework." />
   <title>Privacy-Preserving Data Sharing — SecFrame</title>
   <link rel="stylesheet" href="pillars.css" />
+  <link rel="stylesheet" href="help.css" />
 </head>
 <body>
   <header>
@@ -22,7 +23,7 @@
     </div>
   </header>
   <main class="container">
-    <a class="back-link" href="index.html#pillars">&larr; All five pillars</a>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#pillars">Pillars</a><span>/</span><span>Privacy Sharing</span></nav>
     <p class="eyebrow">Pillar 02 / Data Protection</p>
     <h1>Privacy-Preserving Data Sharing</h1>
     <p class="lead">Enable cross-team and external collaboration while limiting exposure of sensitive information and controlling access to shared data.</p>
@@ -48,7 +49,14 @@
         <p>Policy logs, access scope records, and transformation proofs show what was shared and under which controls.</p>
       </section>
     </div>
+    <section class="workflow" aria-label="Privacy sharing workflow">
+      <article class="workflow-step"><span>01 / REQUEST</span><h2>State the need</h2><p>A team identifies the recipient, purpose, and minimum data scope.</p></article>
+      <article class="workflow-step"><span>02 / CONTROL</span><h2>Apply policy</h2><p>Data is transformed or access is restricted to the approved purpose.</p></article>
+      <article class="workflow-step"><span>03 / RESULT</span><h2>Record and review</h2><p>The transfer produces lineage, policy, and revocation evidence.</p></article>
+    </section>
+    <nav class="pillar-nav" aria-label="Pillar navigation"><a href="secure-coding.html">&larr; Previous: Secure coding</a><a href="passwordless-authentication.html">Next: Passwordless IAM &rarr;</a></nav>
   </main>
   <footer><div class="container">SecFrame Integrated Security Framework · Static pillar page</div></footer>
+  <script src="help.js"></script>
 </body>
 </html>
