@@ -1,22 +1,26 @@
-# SecFrame - Integrated Information Security
+# SecFrame — Integrated Security Architecture
 
-SecFrame is a static, responsive security architecture showcase that presents five connected pillars for building and operating a more resilient application environment.
+SecFrame is a static, responsive security architecture portfolio prototype. It explains how secure development, privacy-preserving data sharing, passwordless identity, endpoint posture, and continuous auditing can work together across one security lifecycle.
 
 ## Preview
 
-![SecFrame desktop preview](preview.png)
+| Desktop | Mobile |
+| --- | --- |
+| ![Current SecFrame desktop preview](preview.png) | ![Current SecFrame mobile preview](preview-mobile.png) |
 
-## Pages
+## Explore the site
 
-- [Security Framework](INTEGRATE_INFORMATION_SECURITY/index.html) - overview, architecture diagram, comparison, and outcomes
+- [Security Framework](INTEGRATE_INFORMATION_SECURITY/index.html) - project overview, role-based starting paths, architecture flow, operational comparison, outcomes, and threat-model scope
 - [Secure Coding Analysis](INTEGRATE_INFORMATION_SECURITY/secure-coding.html)
 - [Privacy-Preserving Data Sharing](INTEGRATE_INFORMATION_SECURITY/privacy-data-sharing.html)
 - [Passwordless Authentication](INTEGRATE_INFORMATION_SECURITY/passwordless-authentication.html)
 - [Endpoint Security Management](INTEGRATE_INFORMATION_SECURITY/endpoint-security.html)
 - [Automated Security Auditing](INTEGRATE_INFORMATION_SECURITY/automated-security-auditing.html)
-- [Authentication Console](INTEGRATE_INFORMATION_SECURITY/authentication.html) - interactive success, denial, and reset states
+- [Authentication Demo](INTEGRATE_INFORMATION_SECURITY/authentication.html) - client-side simulated success, denied-login, and reset states
 
-## Security Pillars
+Major headings include contextual help with a practical example and links to free learning resources from organizations including OWASP, NIST, FIDO, MDN, and CISA.
+
+## Architecture and pillars
 
 1. **Secure Coding Analysis** - shift vulnerability detection into CI and pull-request workflows.
 2. **Privacy-Preserving Data Sharing** - reduce exposure through controlled, policy-based data access.
@@ -24,24 +28,28 @@ SecFrame is a static, responsive security architecture showcase that presents fi
 4. **Endpoint Security Management** - enforce posture, monitoring, and containment across managed devices.
 5. **Automated Security Auditing** - collect evidence and report control status continuously.
 
+Each pillar page includes its purpose, risks, place in the architecture, evidence to retain, a three-step workflow, and previous/next navigation.
+
 ## Run Locally
 
-Open `INTEGRATE_INFORMATION_SECURITY/index.html` directly in a browser, or start a local HTTP server:
+Open `INTEGRATE_INFORMATION_SECURITY/index.html` in a browser, or serve the project root:
 
 ```powershell
 cd INTEGRATE_INFORMATION_SECURITY
 python -m http.server 8080
 ```
 
-Then visit `http://localhost:8080/index.html`.
+Then visit `http://localhost:8080/`.
 
 ## Hosting
 
-The project is a no-build static site and can be deployed with GitHub Pages or any static file host. When using GitHub Pages from the repository root, serve the project from:
+The project has no build step or runtime dependencies and can be deployed with GitHub Pages or another static host. When hosting from the repository root, the site entry point is:
 
 ```text
 INTEGRATE_INFORMATION_SECURITY/index.html
 ```
+
+The external links in the help dialogs require an internet connection.
 
 ## Project Structure
 
@@ -49,17 +57,16 @@ INTEGRATE_INFORMATION_SECURITY/index.html
 INTEGRATE_INFORMATION_SECURITY/
 |-- index.html
 |-- authentication.html
+|-- help.css
+|-- help.js
 |-- secure-coding.html
 |-- privacy-data-sharing.html
 |-- passwordless-authentication.html
 |-- endpoint-security.html
 |-- automated-security-auditing.html
 |-- pillars.css
-|-- authentication.css
 ```
 
 ## Notes
 
-This is a front-end portfolio prototype. Authentication controls, security findings, and audit evidence are illustrative and should not be treated as a production security implementation.
-
-The site also documents its assumed threat actors and prototype boundaries, provides role-based starting paths, and shows input-control-result workflows for each pillar.
+This is a front-end portfolio prototype, not a production security implementation. The authentication states, security findings, control events, and audit evidence are illustrative; there is no backend authorization or real WebAuthn authentication. The homepage documents the assumed threat actors, risks, and prototype boundaries. Replace illustrative claims with measured project results before presenting them as outcomes.
