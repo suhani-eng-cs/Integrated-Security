@@ -5,6 +5,7 @@ const workflowStatus = document.getElementById("workflow-status");
 
 let originalWorkflow;
 let currentWorkflow;
+let sampleCatalog;
 let activity = [];
 
 const stateLabels = {
@@ -33,6 +34,31 @@ function isWorkflowValid(data) {
       Object.prototype.hasOwnProperty.call(stateLabels, check.status)
     )
   );
+}
+
+function isSampleCatalogValid(data) {
+  if (!data || !Array.isArray(data.samples) || data.samples.length === 0) {
+    return false;
+  }
+
+  const codes = new Set();
+  return data.samples.every((sample) => {
+    if (
+      !sample ||
+      typeof sample.code !== "string" ||
+      sample.code.trim().length === 0 ||
+      !isWorkflowValid(sample.workflow)
+    ) {
+      return false;
+    }
+
+    const normalizedCode = sample.code.trim().toUpperCase();
+    if (codes.has(normalizedCode)) {
+      return false;
+    }
+    codes.add(normalizedCode);
+    return true;
+  });
 }
 
 function getDecision(checks) {
@@ -126,22 +152,21 @@ function renderWorkflow() {
 }
 
 async function loadWorkflow() {
-  workflowStatus.textContent = "Loading sample release…";
+  workflowStatus.textContent = "Loading sample codes…";
   try {
     const response = await fetch(workflowUrl);
     if (!response.ok) {
-      throw new Error(`Could not load sample workflow (${response.status} ${response.statusText}).`);
+      throw new Error(`Could not load sample scenarios (${response.status} ${response.statusText}).`);
     }
     const data = await response.json();
-    if (!isWorkflowValid(data)) {
-      throw new Error("The sample workflow JSON has missing fields or invalid check statuses.");
+    if (!isSampleCatalogValid(data)) {
+      throw new Error("The sample catalog has missing fields, duplicate codes, or invalid workflow data.");
     }
-    originalWorkflow = JSON.parse(JSON.stringify(data));
-    currentWorkflow = JSON.parse(JSON.stringify(data));
+    sampleCatalog = data.samples;
     workflowError.hidden = true;
-    workflowRoot.hidden = false;
-    workflowStatus.textContent = "Sample scenario loaded. Changes on this page are temporary.";
-    renderWorkflow();
+    document.getElementById("sample-code").disabled = false;
+    document.getElementById("load-sample").disabled = false;
+    workflowStatus.textContent = "Enter a sample code to load its scenario.";
   } catch (error) {
     workflowRoot.hidden = true;
     workflowError.hidden = false;
@@ -149,6 +174,37 @@ async function loadWorkflow() {
     workflowStatus.textContent = "Sample scenario could not be loaded.";
   }
 }
+
+document.getElementById("sample-code-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const codeInput = document.getElementById("sample-code");
+  const codeError = document.getElementById("sample-code-error");
+  const enteredCode = codeInput.value.trim().toUpperCase();
+  if (!sampleCatalog) {
+    codeError.textContent = "Sample scenarios are not available yet. Reload the page and try again.";
+    codeError.hidden = false;
+    return;
+  }
+  const sample = sampleCatalog.find((entry) => entry.code.trim().toUpperCase() === enteredCode);
+
+  if (!sample) {
+    workflowRoot.hidden = true;
+    codeError.textContent = "That sample code was not found. Check the code and try again.";
+    codeError.hidden = false;
+    workflowStatus.textContent = "No matching sample was found.";
+    return;
+  }
+
+  originalWorkflow = JSON.parse(JSON.stringify(sample.workflow));
+  currentWorkflow = JSON.parse(JSON.stringify(sample.workflow));
+  activity = [];
+  renderActivity();
+  codeError.hidden = true;
+  workflowError.hidden = true;
+  workflowRoot.hidden = false;
+  workflowStatus.textContent = `Sample ${sample.code} loaded. Changes on this page are temporary.`;
+  renderWorkflow();
+});
 
 document.getElementById("reset-workflow").addEventListener("click", () => {
   if (!originalWorkflow) return;

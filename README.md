@@ -11,7 +11,7 @@ SecFrame is a static, responsive security architecture portfolio prototype. It e
 ## Explore the site
 
 - [Security Framework](INTEGRATE_INFORMATION_SECURITY/index.html) - project overview, role-based starting paths, architecture flow, operational comparison, outcomes, and threat-model scope
-- [Release Readiness Demo](INTEGRATE_INFORMATION_SECURITY/release-workflow.html) - interactive sample release review, with editable scenario data in JSON
+- [Release Readiness Demo](INTEGRATE_INFORMATION_SECURITY/release-workflow.html) - enter a sample code to review one of three editable release scenarios
 - [Secure Coding Analysis](INTEGRATE_INFORMATION_SECURITY/secure-coding.html)
 - [Privacy-Preserving Data Sharing](INTEGRATE_INFORMATION_SECURITY/privacy-data-sharing.html)
 - [Passwordless Authentication](INTEGRATE_INFORMATION_SECURITY/passwordless-authentication.html)
@@ -33,7 +33,7 @@ Each pillar page includes its purpose, risks, place in the architecture, evidenc
 
 ### Changing the release demo sample
 
-Edit `INTEGRATE_INFORMATION_SECURITY/release-workflow.json` to change the sample release or its checks. Each check has an `id`, `title`, `area`, `status`, `detail`, and `evidence` field. Valid statuses are `passed`, `needs-review`, `missing`, and `blocked`. The page logic is kept separately in `release-workflow.js`; demo actions only change temporary browser state and reset to the JSON sample on reload.
+Enter `READY-001`, `REVIEW-001`, or `BLOCKED-001` on the release demo page to load a sample outcome. Edit `INTEGRATE_INFORMATION_SECURITY/release-workflow.json` to change these codes, add scenarios, or update their release checks. Each check has an `id`, `title`, `area`, `status`, `detail`, and `evidence` field. Valid statuses are `passed`, `needs-review`, `missing`, and `blocked`. The page logic is kept separately in `release-workflow.js`; demo actions only change temporary browser state and reset to the selected JSON sample. These codes are scenario selectors, not private access credentials; the static JSON is publicly accessible when the site is deployed.
 
 ## Run Locally
 

@@ -1,42 +1,139 @@
 {
-  "release": {
-    "id": "REL-2026-042",
-    "name": "Customer portal release",
-    "owner": "Platform team",
-    "updatedAt": "2026-12-28T07:45:00+05:30"
-  },
-  "checks": [
+  "samples": [
     {
-      "id": "code-scan",
-      "title": "Code scan",
-      "area": "Secure coding",
-      "status": "passed",
-      "detail": "No policy-blocking findings in this sample scan.",
-      "evidence": "CI run CI-1842"
+      "code": "READY-001",
+      "workflow": {
+        "release": {
+          "id": "REL-2026-041",
+          "name": "Internal reporting release",
+          "owner": "Platform team",
+          "updatedAt": "2026-12-28T07:30:00+05:30"
+        },
+        "checks": [
+          {
+            "id": "code-scan",
+            "title": "Code scan",
+            "area": "Secure coding",
+            "status": "passed",
+            "detail": "No policy-blocking findings in this sample scan.",
+            "evidence": "CI run CI-1839"
+          },
+          {
+            "id": "identity-policy",
+            "title": "Identity policy",
+            "area": "Passwordless IAM",
+            "status": "passed",
+            "detail": "The release requires a phishing-resistant sign-in policy.",
+            "evidence": "Policy IAM-11"
+          },
+          {
+            "id": "device-posture",
+            "title": "Device posture",
+            "area": "Endpoint security",
+            "status": "passed",
+            "detail": "All deployment devices have a current posture check.",
+            "evidence": "Posture check DEV-071"
+          },
+          {
+            "id": "audit-evidence",
+            "title": "Audit evidence",
+            "area": "Continuous assurance",
+            "status": "passed",
+            "detail": "The release approval record is attached.",
+            "evidence": "Approval record APR-041"
+          }
+        ]
+      }
     },
     {
-      "id": "identity-policy",
-      "title": "Identity policy",
-      "area": "Passwordless IAM",
-      "status": "passed",
-      "detail": "The release requires a phishing-resistant sign-in policy.",
-      "evidence": "Policy IAM-12"
+      "code": "REVIEW-001",
+      "workflow": {
+        "release": {
+          "id": "REL-2026-042",
+          "name": "Customer portal release",
+          "owner": "Platform team",
+          "updatedAt": "2026-12-28T07:45:00+05:30"
+        },
+        "checks": [
+          {
+            "id": "code-scan",
+            "title": "Code scan",
+            "area": "Secure coding",
+            "status": "passed",
+            "detail": "No policy-blocking findings in this sample scan.",
+            "evidence": "CI run CI-1842"
+          },
+          {
+            "id": "identity-policy",
+            "title": "Identity policy",
+            "area": "Passwordless IAM",
+            "status": "passed",
+            "detail": "The release requires a phishing-resistant sign-in policy.",
+            "evidence": "Policy IAM-12"
+          },
+          {
+            "id": "device-posture",
+            "title": "Device posture",
+            "area": "Endpoint security",
+            "status": "needs-review",
+            "detail": "One deployment device is missing a current posture check.",
+            "evidence": "Posture check DEV-077"
+          },
+          {
+            "id": "audit-evidence",
+            "title": "Audit evidence",
+            "area": "Continuous assurance",
+            "status": "missing",
+            "detail": "The release approval record has not been attached.",
+            "evidence": "Approval record"
+          }
+        ]
+      }
     },
     {
-      "id": "device-posture",
-      "title": "Device posture",
-      "area": "Endpoint security",
-      "status": "needs-review",
-      "detail": "One deployment device is missing a current posture check.",
-      "evidence": "Posture check DEV-077"
-    },
-    {
-      "id": "audit-evidence",
-      "title": "Audit evidence",
-      "area": "Continuous assurance",
-      "status": "missing",
-      "detail": "The release approval record has not been attached.",
-      "evidence": "Approval record"
+      "code": "BLOCKED-001",
+      "workflow": {
+        "release": {
+          "id": "REL-2026-043",
+          "name": "Payment service release",
+          "owner": "Payments team",
+          "updatedAt": "2026-12-28T08:00:00+05:30"
+        },
+        "checks": [
+          {
+            "id": "code-scan",
+            "title": "Code scan",
+            "area": "Secure coding",
+            "status": "blocked",
+            "detail": "A critical finding must be resolved before release.",
+            "evidence": "CI run CI-1846"
+          },
+          {
+            "id": "identity-policy",
+            "title": "Identity policy",
+            "area": "Passwordless IAM",
+            "status": "passed",
+            "detail": "The release requires a phishing-resistant sign-in policy.",
+            "evidence": "Policy IAM-14"
+          },
+          {
+            "id": "device-posture",
+            "title": "Device posture",
+            "area": "Endpoint security",
+            "status": "needs-review",
+            "detail": "A deployment device requires a current posture check.",
+            "evidence": "Posture check DEV-083"
+          },
+          {
+            "id": "audit-evidence",
+            "title": "Audit evidence",
+            "area": "Continuous assurance",
+            "status": "missing",
+            "detail": "The release approval record has not been attached.",
+            "evidence": "Approval record"
+          }
+        ]
+      }
     }
   ]
 }

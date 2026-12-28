@@ -28,8 +28,17 @@
       <p class="demo-note"><strong>Prototype only:</strong> These checks and actions use sample data in your browser. No real scan, identity check, approval, or evidence collection is performed.</p>
     </div>
 
-    <p id="workflow-status" role="status" aria-live="polite">Loading sample release…</p>
+    <p id="workflow-status" role="status" aria-live="polite">Loading sample codes…</p>
     <div id="workflow-error" class="workflow-error" role="alert" hidden></div>
+    <form id="sample-code-form" class="sample-code-form">
+      <label for="sample-code">Enter a sample code</label>
+      <div class="sample-code-controls">
+        <input id="sample-code" name="sample-code" type="text" autocomplete="off" required aria-describedby="sample-code-hint" disabled />
+        <button id="load-sample" class="workflow-action" type="submit" disabled>Load sample</button>
+      </div>
+      <p id="sample-code-hint" class="sample-code-hint">Try READY-001, REVIEW-001, or BLOCKED-001.</p>
+      <p id="sample-code-error" class="workflow-error" role="alert" hidden></p>
+    </form>
     <section id="release-workflow" aria-label="Sample release workflow" hidden>
       <div class="release-summary">
         <div>
@@ -51,7 +60,7 @@
         <ol id="activity-list" aria-live="polite"></ol>
       </section>
     </section>
-    <p class="workflow-footer">Sample values are maintained separately in <code><release-workflow class="json"></release-workflow></code>.</p>
+    <p class="workflow-footer">Sample values are maintained separately in <code>release-workflow.json</code>.</p>
   </main>
   <footer><div class="container">SecFrame · Static security architecture prototype</div></footer>
   <script src="help.js"></script>
