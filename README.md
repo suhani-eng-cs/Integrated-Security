@@ -43,11 +43,13 @@ Then visit `http://localhost:8080/`.
 
 ## Hosting
 
-The project has no build step or runtime dependencies and can be deployed with GitHub Pages or another static host. When hosting from the repository root, the site entry point is:
+The project has no build step or runtime dependencies. The included GitHub Actions workflow publishes `INTEGRATE_INFORMATION_SECURITY/` as the Pages site root. In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, then push to `main` or run the workflow manually:
 
 ```text
-INTEGRATE_INFORMATION_SECURITY/index.html
+.github/workflows/static.yml
 ```
+
+For other static hosts, set `INTEGRATE_INFORMATION_SECURITY/` as the publish directory. The deployed site's root will then serve `index.html` directly.
 
 The external links in the help dialogs require an internet connection.
 
