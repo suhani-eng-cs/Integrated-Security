@@ -4,9 +4,13 @@ SecFrame is a static, responsive security architecture portfolio prototype. It e
 
 ## Preview
 
-| Desktop | Mobile |
-| --- | --- |
-| ![Current SecFrame desktop preview](preview.png) | ![Current SecFrame mobile preview](preview-mobile.png) |
+![SecFrame desktop preview](preview.png)
+
+<details>
+<summary>View the full mobile homepage preview</summary>
+<br />
+<img src="preview-mobile.png" alt="Full-page mobile view of the SecFrame homepage" width="390" />
+</details>
 
 ## Explore the site
 
