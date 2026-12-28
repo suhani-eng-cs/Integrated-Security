@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release Readiness Demo — SecFrame</title>
+  <link rel="stylesheet" href="pillars.css" />
+  <link rel="stylesheet" href="help.css" />
+  <link rel="stylesheet" href="release-workflow.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">SecFrame <span class="badge mono">DEMO</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Framework</a>
+        <a href="index.html#pillars">Pillars</a>
+        <a href="authentication.html">Login demo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container workflow-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Release readiness demo</span></nav>
+    <div class="workflow-intro">
+      <p class="eyebrow">Interactive sample workflow</p>
+      <h1>Can this release be approved?</h1>
+      <p class="lead">Review the checks behind a release decision, resolve demo items, and see the evidence trail update.</p>
+      <p class="demo-note"><strong>Prototype only:</strong> These checks and actions use sample data in your browser. No real scan, identity check, approval, or evidence collection is performed.</p>
+    </div>
+
+    <p id="workflow-status" role="status" aria-live="polite">Loading sample release…</p>
+    <div id="workflow-error" class="workflow-error" role="alert" hidden></div>
+    <section id="release-workflow" aria-label="Sample release workflow" hidden>
+      <div class="release-summary">
+        <div>
+          <span id="release-id" class="release-id"></span>
+          <h2>Release summary</h2>
+          <p id="release-name" class="release-name"></p>
+          <p>Decision is based on the status of the checks below.</p>
+        </div>
+        <div id="release-decision" class="release-decision" role="status"></div>
+      </div>
+      <h2>Release checks</h2>
+      <div id="check-list" class="check-list"></div>
+      <div class="workflow-toolbar">
+        <span class="release-id">Actions update this page only and reset on reload.</span>
+        <button id="reset-workflow" class="workflow-action" type="button">Reset sample</button>
+      </div>
+      <section class="activity-log" aria-labelledby="activity-heading">
+        <h2 id="activity-heading">Demo activity</h2>
+        <ol id="activity-list" aria-live="polite"></ol>
+      </section>
+    </section>
+    <p class="workflow-footer">Sample values are maintained separately in <code><release-workflow class="json"></release-workflow></code>.</p>
+  </main>
+  <footer><div class="container">SecFrame · Static security architecture prototype</div></footer>
+  <script src="help.js"></script>
+  <script src="release-workflow.js"></script>
+</body>
+</html>

@@ -11,6 +11,7 @@ SecFrame is a static, responsive security architecture portfolio prototype. It e
 ## Explore the site
 
 - [Security Framework](INTEGRATE_INFORMATION_SECURITY/index.html) - project overview, role-based starting paths, architecture flow, operational comparison, outcomes, and threat-model scope
+- [Release Readiness Demo](INTEGRATE_INFORMATION_SECURITY/release-workflow.html) - interactive sample release review, with editable scenario data in JSON
 - [Secure Coding Analysis](INTEGRATE_INFORMATION_SECURITY/secure-coding.html)
 - [Privacy-Preserving Data Sharing](INTEGRATE_INFORMATION_SECURITY/privacy-data-sharing.html)
 - [Passwordless Authentication](INTEGRATE_INFORMATION_SECURITY/passwordless-authentication.html)
@@ -30,9 +31,13 @@ Major headings include contextual help with a practical example and links to fre
 
 Each pillar page includes its purpose, risks, place in the architecture, evidence to retain, a three-step workflow, and previous/next navigation.
 
+### Changing the release demo sample
+
+Edit `INTEGRATE_INFORMATION_SECURITY/release-workflow.json` to change the sample release or its checks. Each check has an `id`, `title`, `area`, `status`, `detail`, and `evidence` field. Valid statuses are `passed`, `needs-review`, `missing`, and `blocked`. The page logic is kept separately in `release-workflow.js`; demo actions only change temporary browser state and reset to the JSON sample on reload.
+
 ## Run Locally
 
-Open `INTEGRATE_INFORMATION_SECURITY/index.html` in a browser, or serve the project root:
+Serve the site over HTTP so the release demo can load its JSON sample data:
 
 ```powershell
 cd INTEGRATE_INFORMATION_SECURITY
@@ -61,6 +66,10 @@ INTEGRATE_INFORMATION_SECURITY/
 |-- authentication.html
 |-- help.css
 |-- help.js
+|-- release-workflow.html
+|-- release-workflow.css
+|-- release-workflow.js
+|-- release-workflow.json
 |-- secure-coding.html
 |-- privacy-data-sharing.html
 |-- passwordless-authentication.html

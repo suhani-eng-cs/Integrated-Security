@@ -1,0 +1,42 @@
+{
+  "release": {
+    "id": "REL-2026-042",
+    "name": "Customer portal release",
+    "owner": "Platform team",
+    "updatedAt": "2026-12-28T07:45:00+05:30"
+  },
+  "checks": [
+    {
+      "id": "code-scan",
+      "title": "Code scan",
+      "area": "Secure coding",
+      "status": "passed",
+      "detail": "No policy-blocking findings in this sample scan.",
+      "evidence": "CI run CI-1842"
+    },
+    {
+      "id": "identity-policy",
+      "title": "Identity policy",
+      "area": "Passwordless IAM",
+      "status": "passed",
+      "detail": "The release requires a phishing-resistant sign-in policy.",
+      "evidence": "Policy IAM-12"
+    },
+    {
+      "id": "device-posture",
+      "title": "Device posture",
+      "area": "Endpoint security",
+      "status": "needs-review",
+      "detail": "One deployment device is missing a current posture check.",
+      "evidence": "Posture check DEV-077"
+    },
+    {
+      "id": "audit-evidence",
+      "title": "Audit evidence",
+      "area": "Continuous assurance",
+      "status": "missing",
+      "detail": "The release approval record has not been attached.",
+      "evidence": "Approval record"
+    }
+  ]
+}
